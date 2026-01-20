@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.D.E ACADEMY | Pro Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --bg-black: #050505;
+            --card-gray: #121212;
+            --user-green: #00ff00;
+            --text-white: #ffffff;
+            --text-muted: #bbbbbb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            margin: 0; padding: 0;
+            line-height: 1.5;
+        }
+
+        /* NAVIGATION - Matches image_690568.png */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: #000;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid #111;
+        }
+
+        .logo { font-size: 26px; font-weight: 900; color: var(--primary-red); text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+        
+        .auth-btn { 
+            border: 1px solid white; padding: 6px 16px; border-radius: 6px; 
+            display: flex; align-items: center; gap: 8px; color: white; font-size: 14px; text-decoration: none;
+        }
+
+        /* Green Login State - image_690568.png */
+        .logged-in { 
+            border-color: var(--user-green) !important; 
+            color: var(--user-green) !important; 
+            font-weight: 800;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        /* COMPACT HERO - Matches image_6a0c27.png */
+        .hero { 
+            text-align: center; padding: 60px 5%; 
+            background: radial-gradient(circle at top, #150000 0%, #050505 100%); 
+        }
+        .hero h1 { font-size: 4.5rem; font-weight: 900; margin: 0; text-transform: uppercase; line-height: 1; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); margin: 20px 0 30px; }
+        
+        .btn-subscribe { 
+            background: var(--primary-red); color: white; padding: 14px 32px; 
+            border: none; border-radius: 8px; font-weight: 800; cursor: pointer; 
+            text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px;
+            text-decoration: none; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        /* CONTENT GRID */
+        .container { padding: 40px 5%; max-width: 1200px; margin: auto; }
+        
+        .section-header { display: flex; align-items: center; margin-bottom: 30px; }
+        .red-bar { width: 6px; height: 45px; background: var(--primary-red); margin-right: 20px; }
+        .section-title { font-size: 3rem; font-weight: 800; margin: 0; }
+
+        section { display: none; }
+        .active-section { display: block !important; }
+
+        /* TUTORIAL CARDS - Matches image_690568.png */
+        .video-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; 
+        }
+        
+        .card { background: var(--card-gray); border-radius: 12px; overflow: hidden; border: 1px solid #222; cursor: pointer; }
+        .card img { width: 100%; height: 210px; object-fit: cover; border-bottom: 1px solid #222; }
+        .card-content { padding: 20px; }
+        .card-content h3 { font-size: 1.3rem; margin: 0 0 10px; color: #fff; }
+        .card-content p { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+
+        /* DISCUSSION & DISCORD */
+        .community-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; }
+        .post-card { background: #111; padding: 20px; border-radius: 10px; border: 1px solid #333; margin-bottom: 20px; }
+        
+        /* MODAL */
+        #signin-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: #0a0a0a; padding: 40px; border-radius: 15px; width: 350px; text-align: center; border: 1px solid #333; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #151515; border: 1px solid #444; color: white; border-radius: 6px; box-sizing: border-box; }
+
+        footer { text-align: center; padding: 60px 0; color: #222; font-weight: 900; letter-spacing: 2px; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showSection('home')">M.D.E ACADEMY</div>
+        <div class="nav-links">
+            <a onclick="showSection('home')">Home</a>
+            <a onclick="showSection('vault')">Members Vault</a>
+            <a onclick="showSection('discussions')">Discussions</a>
+            <a id="navAuth" onclick="toggleModal()" class="auth-btn">Sign In</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-header">
+        <h1>LEARN WITHOUT<br>LIMITS</h1>
+        <p>Master Computer Skills and Coding with expert-led tutorials<br>from M.D.E Academy.</p>
+        <a href="https://youtube.com" target="_blank" class="btn-subscribe">
+            <i class="fab fa-youtube"></i> SUBSCRIBE NOW
+        </a>
+    </header>
+
+    <div class="container">
+        <section id="home-section" class="active-section">
+            <div class="section-header">
+                <div class="red-bar"></div>
+                <h2 class="section-title">Free Tutorials</h2>
+            </div>
+            <div class="video-grid">
+                <div class="card">
+                    <img src="https://img.youtube.com/vi/A6mLiACYWMo/maxresdefault.jpg">
+                    <div class="card-content">
+                        <h3>What is Coding?</h3>
+                        <p>Beginner's guide to the world of programming.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://img.youtube.com/vi/hBOdSyJ514s/maxresdefault.jpg">
+                    <div class="card-content">
+                        <h3>Windows 11 Shortcuts</h3>
+                        <p>Speed up your workflow with Ctrl+P, Ctrl+S, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vault-section">
+            <div class="section-header">
+                <div class="red-bar"></div>
+                <h2 class="section-title">Members Vault</h2>
+            </div>
+            <div id="vault-locked" style="text-align: center; padding: 80px 0;">
+                <h2 style="color: #333; font-size: 2.5rem;">🔒 MEMBERS ONLY</h2>
+                <p>Please sign in to access premium academy resources.</p>
+            </div>
+            <div id="vault-content" class="video-grid" style="display:none;">
+                <div class="card"><div class="card-content"><h3>Advanced Python Guide</h3></div></div>
+            </div>
+        </section>
+
+        <section id="discussions-section">
+            <div class="section-header">
+                <div class="red-bar"></div>
+                <h2 class="section-title">Community</h2>
+            </div>
+            <div class="community-layout">
+                <div>
+                    <div class="post-card">
+                        <h3 style="color:var(--primary-red); margin-top:0;">Technical Issues</h3>
+                        <p>Post your Windows or Coding problems here.</p>
+                        <button onclick="addPost()" class="btn-subscribe" style="padding: 8px 20px; font-size: 14px;">+ New Discussion</button>
+                    </div>
+                    <div id="feed"></div>
+                </div>
+                <div>
+                    <iframe src="https://discord.com/widget?id=1392820592180199494&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="signin-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom:20px;">ACADEMY LOGIN</h2>
+            <input type="text" id="userName" placeholder="ENTER YOUR NAME">
+            <input type="password" placeholder="PASSWORD">
+            <button class="btn-subscribe" style="width:100%; border-radius:6px;" onclick="handleLogin()">LOGIN</button>
+            <p onclick="toggleModal()" style="margin-top:20px; color:#555; cursor:pointer; font-size:12px;">CLOSE</p>
+        </div>
+    </div>
+
+    <footer>M.D.E ACADEMY © 2026</footer>
+
+    <script>
+        let currentUser = "";
+
+        // PERSISTENCE
+        window.onload = function() {
+            const saved = localStorage.getItem('mde_user');
+            if (saved) applyLogin(saved);
+            const posts = localStorage.getItem('mde_posts');
+            if (posts) document.getElementById('feed').innerHTML = posts;
+        };
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(id + '-section').classList.add('active-section');
+            document.getElementById('hero-header').style.display = (id === 'home') ? 'block' : 'none';
+        }
+
+        function toggleModal() {
+            const m = document.getElementById('signin-modal');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function handleLogin() {
+            const name = document.getElementById('userName').value;
+            if(!name) return alert("Enter your name");
+            localStorage.setItem('mde_user', name);
+            applyLogin(name);
+            toggleModal();
+        }
+
+        function applyLogin(name) {
+            currentUser = name;
+            const btn = document.getElementById('navAuth');
+            btn.innerHTML = `<i class="fas fa-user-circle"></i> ${name.toUpperCase()}`;
+            btn.classList.add('logged-in');
+            document.getElementById('vault-locked').style.display = "none";
+            document.getElementById('vault-content').style.display = "grid";
+        }
+
+        function addPost() {
+            if(!currentUser) return alert("Sign in to post!");
+            const txt = prompt("Enter your technical issue:");
+            if(!txt) return;
+            const div = document.createElement('div');
+            div.className = 'post-card';
+            div.innerHTML = `<strong>${currentUser}:</strong> <p>${txt}</p>`;
+            const feed = document.getElementById('feed');
+            feed.prepend(div);
+            localStorage.setItem('mde_posts', feed.innerHTML);
+        }
+    </script>
+</body>
+</html>
